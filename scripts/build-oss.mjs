@@ -4,6 +4,7 @@
 // If any lookup fails the script exits without touching index.html.
 
 import { readFile, writeFile } from "node:fs/promises";
+import { escapeText, getJson, replaceBetween } from "./lib.mjs";
 
 const START = "<!-- oss:start -->";
 const END = "<!-- oss:end -->";
@@ -13,12 +14,6 @@ const githubHeaders = {
   "User-Agent": "anderscheow.github.io",
   ...(process.env.GH_TOKEN && { Authorization: `Bearer ${process.env.GH_TOKEN}` }),
 };
-
-async function getJson(url, headers = {}) {
-  const res = await fetch(url, { headers });
-  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
-  return res.json();
-}
 
 async function githubStats(repo) {
   const api = `https://api.github.com/repos/${repo}`;
@@ -54,10 +49,6 @@ function metaLine({ stars, likes, version }) {
 }
 
 // name, url and kind are plain text. description is trusted HTML from our own file.
-function escapeText(text) {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
 function renderItem(project, stats) {
   const meta = metaLine(stats);
   return [
@@ -70,18 +61,9 @@ function renderItem(project, stats) {
   ].join("\n");
 }
 
-function replaceBetweenMarkers(html, inner) {
-  const start = html.indexOf(START);
-  const end = html.indexOf(END);
-  if (start === -1 || end === -1 || end < start) {
-    throw new Error(`index.html is missing ${START} / ${END}`);
-  }
-  return `${html.slice(0, start + START.length)}\n${inner}\n        ${html.slice(end)}`;
-}
-
 const projects = JSON.parse(await readFile("data/projects.json", "utf8"));
 const allStats = await Promise.all(projects.map(statsFor));
 const items = projects.map((project, i) => renderItem(project, allStats[i])).join("\n");
 
 const html = await readFile("index.html", "utf8");
-await writeFile("index.html", replaceBetweenMarkers(html, items));
+await writeFile("index.html", replaceBetween(html, START, END, `\n${items}\n        `));

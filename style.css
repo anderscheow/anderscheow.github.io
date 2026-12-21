@@ -378,3 +378,9 @@ h2 {
 .site-footer a:hover {
   color: var(--accent);
 }
+
+.app .meta {
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
+  color: var(--muted);
+}

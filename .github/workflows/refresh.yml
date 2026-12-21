@@ -1,4 +1,4 @@
-name: Refresh open source numbers
+name: Refresh numbers and versions
 
 on:
   schedule:
@@ -18,6 +18,9 @@ jobs:
         run: node scripts/build-oss.mjs
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Refresh the App Store versions
+        run: node scripts/build-apps.mjs
 
       - name: Commit if anything changed
         run: |
