@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview source</title>
+<!--
+  Source for img/og.png, the image shown when the site is shared.
+  Rebuild with headless Chrome at 1200x630:
+  chrome --headless --window-size=1200,630 --hide-scrollbars --screenshot=img/og.png social/og.html
+-->
+<style>
+  @font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader-normal.woff2") format("woff2");
+    font-weight: 400 600;
+  }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 72px 80px;
+    background: #f6f2ea;
+    color: #1d1a16;
+    font-family: "Newsreader", Georgia, serif;
+  }
+  .name { margin: 0; font-size: 36px; font-weight: 500; }
+  h1 { margin: 0; max-width: 11em; font-size: 104px; line-height: 1.04; font-weight: 600; letter-spacing: -0.015em; }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 32px; color: #5b5448; }
+  .foot span:last-child { color: #9a3b1b; }
+</style>
+</head>
+<body>
+  <p class="name">Anders Cheow</p>
+  <h1>Mobile developer and team lead.</h1>
+  <p class="foot"><span>Kotlin, Swift, Flutter</span><span>anderscheow.github.io</span></p>
+</body>
+</html>
