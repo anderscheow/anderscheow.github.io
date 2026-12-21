@@ -384,3 +384,38 @@ h2 {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+/* GitHub numbers */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+}
+
+.stats dt {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.stats-note {
+  margin-top: var(--space-3);
+  font-size: 0.9rem;
+  color: var(--muted);
+}

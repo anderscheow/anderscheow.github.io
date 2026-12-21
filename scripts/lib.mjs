@@ -1,7 +1,7 @@
 // Small helpers shared by the build scripts in this folder.
 
-export async function getJson(url, headers = {}) {
-  const res = await fetch(url, { headers });
+export async function getJson(url, headers = {}, init = {}) {
+  const res = await fetch(url, { ...init, headers });
   if (!res.ok) throw new Error(`${url} returned ${res.status}`);
   return res.json();
 }
