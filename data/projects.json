@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Validator",
+    "url": "https://github.com/anderscheow/Validator",
+    "kind": "Android · Kotlin",
+    "description": "Validates the text inside a <code>TextInputLayout</code>.",
+    "github": "anderscheow/Validator"
+  },
+  {
+    "name": "WhatsNew",
+    "url": "https://github.com/anderscheow/WhatsNew",
+    "kind": "Android · Kotlin",
+    "description": "Shows new features to users after an app update.",
+    "github": "anderscheow/WhatsNew"
+  },
+  {
+    "name": "whats_new",
+    "url": "https://pub.dev/packages/whats_new",
+    "kind": "Flutter · Dart",
+    "description": "The same idea as WhatsNew, for Flutter.",
+    "pub": "whats_new"
+  },
+  {
+    "name": "add_2_calendar_plus",
+    "url": "https://pub.dev/packages/add_2_calendar_plus",
+    "kind": "Flutter plugin · maintained fork",
+    "description": "Adds events to the default calendar on iOS and Android.",
+    "pub": "add_2_calendar_plus"
+  },
+  {
+    "name": "whatsapp_stickers_plus",
+    "url": "https://pub.dev/packages/whatsapp_stickers_plus",
+    "kind": "Flutter plugin · maintained fork",
+    "description": "Adds sticker packs to WhatsApp.",
+    "pub": "whatsapp_stickers_plus"
+  },
+  {
+    "name": "jailbreak_root_detection_plus",
+    "url": "https://pub.dev/packages/jailbreak_root_detection_plus",
+    "kind": "Flutter plugin · maintained fork",
+    "description": "Detects jailbroken and rooted devices.",
+    "pub": "jailbreak_root_detection_plus"
+  }
+]

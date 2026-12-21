@@ -340,6 +340,12 @@ h2 {
   margin-top: var(--space-1);
 }
 
+.oss .meta {
+  margin-top: calc(var(--space-2) * -1);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .oss p:last-child {
   margin-bottom: 0;
 }
