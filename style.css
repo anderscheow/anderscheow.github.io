@@ -419,3 +419,73 @@ h2 {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+/* Toss stage. Only shown when js/stage.js is going to run. */
+
+.toss {
+  display: none;
+  margin-top: var(--space-5);
+}
+
+.has-toss .toss {
+  display: block;
+}
+
+.has-toss .hero {
+  padding-bottom: var(--space-5);
+}
+
+.toss-stage {
+  height: clamp(13rem, 30vw, 17rem);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.toss-stage canvas {
+  display: block;
+  touch-action: none !important;
+}
+
+/* On touch screens keep vertical swipes for scrolling the page. */
+@media (pointer: coarse) {
+  .toss-stage canvas {
+    touch-action: pan-y !important;
+  }
+}
+
+.toss-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  visibility: hidden;
+}
+
+.toss--ready .toss-bar {
+  visibility: visible;
+}
+
+.toss-shake {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.toss-shake:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toss-shake:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

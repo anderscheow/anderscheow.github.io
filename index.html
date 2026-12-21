@@ -34,6 +34,11 @@
     ]
   }
   </script>
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+      document.documentElement.classList.add("has-toss");
+    }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -59,6 +64,14 @@
       <h1 id="hero-title">Mobile developer and team lead.</h1>
       <p class="lede">I write Kotlin, Swift and Flutter. Below are the apps I have published to the App Store and Google Play, and a few open source libraries I look after.</p>
       <p><a href="https://github.com/anderscheow">github.com/anderscheow</a></p>
+
+      <div class="toss">
+        <div class="toss-stage" aria-hidden="true"></div>
+        <p class="toss-bar">
+          <span>Drag the icons around. Click one to jump to the app.</span>
+          <button type="button" class="toss-shake">Shake</button>
+        </p>
+      </div>
     </section>
 
     <section class="wrap" id="apps" aria-labelledby="apps-title">
@@ -234,5 +247,6 @@
       <p>&copy; 2026 Anders Cheow. <a href="https://github.com/anderscheow">GitHub</a>, <a href="https://www.linkedin.com/in/anders-cheow-b59882111">LinkedIn</a>, <a href="https://github.com/anderscheow/anderscheow.github.io">source of this page</a>.</p>
     </div>
   </footer>
+  <script type="module" src="js/stage.js"></script>
 </body>
 </html>
