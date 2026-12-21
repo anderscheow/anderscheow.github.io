@@ -1,0 +1,374 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-normal.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f2ea;
+  --ink: #1d1a16;
+  --muted: #5b5448;
+  --rule: #cfc7b7;
+  --accent: #9a3b1b;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+
+  --measure: 38rem;
+  --page: 68rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15130f;
+    --ink: #ece6da;
+    --muted: #a39a8a;
+    --rule: #4a443a;
+    --accent: #e39a75;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, var(--page));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -4rem;
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: var(--space-3);
+}
+
+/* Header */
+
+.site-header {
+  padding-block: var(--space-4);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-header ul {
+  display: flex;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header nav a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Hero */
+
+.hero {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  max-width: 14em;
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Sections */
+
+main > section + section {
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+main > section.hero + section {
+  border-top: 1px solid var(--rule);
+  margin-top: 0;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.section-note {
+  max-width: var(--measure);
+  margin-top: var(--space-3);
+  color: var(--muted);
+}
+
+.kind {
+  margin-bottom: var(--space-2);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Apps */
+
+.apps {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+}
+
+.apps > li + li {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.app {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.app-text {
+  max-width: var(--measure);
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-3);
+  border-radius: 14px;
+}
+
+.app h3 {
+  font-size: 1.75rem;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: 0;
+}
+
+.stores a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-weight: 500;
+}
+
+.shots {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-bottom: var(--space-3);
+}
+
+.shots img {
+  flex: none;
+  height: 22rem;
+  width: auto;
+  aspect-ratio: 390 / 847;
+  border-radius: 18px;
+  border: 1px solid var(--rule);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 62rem) {
+  .app:not(.app--plain) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .shots {
+    padding-bottom: 0;
+    overflow: visible;
+    gap: var(--space-2);
+  }
+
+  .shots img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    border-radius: 14px;
+  }
+}
+
+/* Open source */
+
+.oss {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+}
+
+@media (min-width: 44rem) {
+  .oss {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.oss h3 {
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.oss h3 a {
+  text-decoration-color: var(--rule);
+}
+
+.oss h3 a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.oss .kind {
+  margin-top: var(--space-1);
+}
+
+.oss p:last-child {
+  margin-bottom: 0;
+}
+
+/* About */
+
+.prose {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: var(--space-7);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
