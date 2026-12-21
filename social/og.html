@@ -10,30 +10,97 @@
 -->
 <style>
   @font-face {
-    font-family: "Newsreader";
-    src: url("../fonts/newsreader-normal.woff2") format("woff2");
-    font-weight: 400 600;
+    font-family: "Bricolage Grotesque";
+    src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+    font-weight: 200 800;
+  }
+  @font-face {
+    font-family: "Figtree";
+    src: url("../fonts/figtree.woff2") format("woff2");
+    font-weight: 300 900;
   }
   html, body { margin: 0; width: 1200px; height: 630px; }
   body {
     box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 72px 80px;
-    background: #f6f2ea;
-    color: #1d1a16;
-    font-family: "Newsreader", Georgia, serif;
+    padding: 64px 80px 56px;
+    background-color: #e9efff;
+    background-image:
+      linear-gradient(#dfe6fb 2px, transparent 2px),
+      linear-gradient(90deg, #dfe6fb 2px, transparent 2px);
+    background-size: 48px 48px;
+    color: #14141f;
+    font-family: "Figtree", system-ui, sans-serif;
   }
-  .name { margin: 0; font-size: 36px; font-weight: 500; }
-  h1 { margin: 0; max-width: 11em; font-size: 104px; line-height: 1.04; font-weight: 600; letter-spacing: -0.015em; }
-  .foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 32px; color: #5b5448; }
-  .foot span:last-child { color: #9a3b1b; }
+  .tag {
+    align-self: flex-start;
+    padding: 10px 22px;
+    border: 4px solid #14141f;
+    border-radius: 999px;
+    background: #ffd23f;
+    box-shadow: 6px 6px 0 #14141f;
+    font-size: 28px;
+    font-weight: 800;
+    transform: rotate(-2deg);
+  }
+  h1 {
+    margin: 0;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 112px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  h1 .mark {
+    display: inline-block;
+    padding: 0 24px 6px;
+    margin-top: 10px;
+    border: 5px solid #14141f;
+    border-radius: 22px;
+    background: #3a47ff;
+    box-shadow: 10px 10px 0 #14141f;
+    color: #fff;
+    transform: rotate(-1.5deg);
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .chips { display: flex; gap: 14px; }
+  .chip {
+    padding: 6px 20px;
+    border: 4px solid #14141f;
+    border-radius: 999px;
+    box-shadow: 5px 5px 0 #14141f;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .chip:nth-child(1) { background: #19d59b; }
+  .chip:nth-child(2) { background: #ff7a1a; }
+  .chip:nth-child(3) { background: #ff8fc7; }
+  .band {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 18px;
+    background: repeating-linear-gradient(135deg, #ffd23f 0 18px, #14141f 18px 36px);
+  }
 </style>
 </head>
 <body>
-  <p class="name">Anders Cheow</p>
-  <h1>Mobile developer and team lead.</h1>
-  <p class="foot"><span>Kotlin, Swift, Flutter</span><span>anderscheow.github.io</span></p>
+  <div class="tag">Anders Cheow</div>
+  <h1>Mobile developer and <span class="mark">team lead.</span></h1>
+  <p class="foot">
+    <span class="chips"><span class="chip">Kotlin</span><span class="chip">Swift</span><span class="chip">Flutter</span></span>
+    <span>anderscheow.github.io</span>
+  </p>
+  <div class="band"></div>
 </body>
 </html>
