@@ -364,6 +364,7 @@ code {
   box-shadow: 5px 5px 0 var(--shadow);
   transform: rotate(-1.5deg);
   line-height: 1.06;
+  text-wrap: balance; /* on a phone this wraps as "team and / tech lead.", not a lone "lead." */
 }
 
 .lede {
